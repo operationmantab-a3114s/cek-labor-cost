@@ -117,13 +117,13 @@ body.locked #login{display:grid}
       <div><label for="tier">Porsi / tipe outlet</label><select id="tier"></select></div>
       <div><label for="ojt">Region OJT & part time</label><select id="ojt"></select></div>
       <div><label for="kem">Area kemahalan DM</label><select id="kem"></select></div>
-      <div><label for="season">Season</label><select id="season"><option value="m">Monthly</option><option value="wd">Weekday (per hari)</option><option value="we">Weekend (per hari)</option></select></div>
+      <div><label for="season">Season</label><select id="season"><option value="wd">Weekday (per hari)</option><option value="we">Weekend (per hari)</option></select></div>
       <div><label for="bln">Bulan</label><select id="bln"><option value="1">Januari</option><option value="2">Februari</option><option value="3">Maret</option><option value="4">April</option><option value="5">Mei</option><option value="6">Juni</option><option value="7">Juli</option><option value="8">Agustus</option><option value="9">September</option><option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option></select></div>
       <div><label for="thn">Tahun</label><input id="thn" inputmode="numeric" maxlength="4"></div>
       <div><label for="dmlvl">Tunjangan porsi DM</label><select id="dmlvl"><option value="0">Min</option><option value="1">Mid</option><option value="2">Max</option></select></div>
     </div>
     <div class="f" style="margin-top:12px">
-      <div class="big"><label for="sales" id="salesLbl">Sales / revenue per bulan</label><input id="sales" inputmode="numeric" placeholder="0"></div>
+      <div class="big"><label for="sales" id="salesLbl">Sales / revenue per hari (weekday)</label><input id="sales" inputmode="numeric" placeholder="0"></div>
       <div class="big"><label for="target">Target labor (%)</label><input id="target" inputmode="decimal"></div>
     </div>
     <p class="note" id="blnInfo"></p>
@@ -190,12 +190,13 @@ const pc=x=>x.toFixed(2).replace('.',',')+'%';
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let uid=1;
 const R=(role,opt,qty)=>({id:uid++,role,opt,qty});
-const example=()=>({outlet:'SSB SOLO BARU',reg:'Solo Raya',ojt:'Soloraya',kem:'Solo Raya',tier:'Gold',season:'m',dmlvl:'1',sales:'500000000',target:'11',bln:String(NOW.getMonth()+1),thn:String(NOW.getFullYear()),
+const example=()=>({outlet:'SSB SOLO BARU',reg:'Solo Raya',ojt:'Soloraya',kem:'Solo Raya',tier:'Gold',season:'wd',dmlvl:'1',sales:'500000000',target:'11',bln:String(NOW.getMonth()+1),thn:String(NOW.getFullYear()),
  rows:[R('DM','B',1),R('KAPRO',2,2),R('KAPEL',2,2),R('KASIR',1,2),R('STAF',1,13),R('PAPG',1,2),R('OJT','full',7),R('PT','full',3)]});
 const CFG0={jam:8,jamo:8};
 const NOW=new Date();
 let S=store.get('lc-state',null);
 if(!S){S=example();S.outlet='';S.sales='';S.rows.forEach(r=>r.qty=0)}
+if(S.season!=='wd'&&S.season!=='we')S.season='wd';
 if(!S.bln){S.bln=String(NOW.getMonth()+1);S.thn=String(NOW.getFullYear())}
 const st0=store.get('lc-cfg',{});
 let C={jam:st0.jam||8,jamo:st0.jamo||8};
